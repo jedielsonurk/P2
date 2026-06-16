@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romão Cred - Seu Banco de Crédito</title>
+    <!-- Tailwind CSS para design de aplicativo de alto nível -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones de Apps de Banco -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Ajuste para esconder barras de rolagem e parecer mais com App */
+        ::-webkit-scrollbar { display: none; }
+        .active-tab { color: #10b981 !important; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen antialiased select-none">
+
+    <!-- ========================================================= -->
+    <!-- 1. TELA DE LOGIN / CADASTRO (DESIGN DE ENTRADA DO APP)   -->
+    <!-- ========================================================= -->
+    <div id="login-screen" class="flex flex-col justify-between min-h-screen px-6 py-8 max-w-md mx-auto">
+        <!-- Topo -->
+        <div class="text-center mt-8">
+            <div class="w-20 h-20 bg-gradient-to-tr from-green-600 to-emerald-400 rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-green-900/30 mb-4">
+                <i class="fas fa-handshadow-box text-3xl text-white"></i>
+            </div>
+            <h1 class="text-3xl font-black text-white tracking-wide">ROMÃO CRED</h1>
+            <p class="text-emerald-400 text-xs font-semibold uppercase tracking-widest mt-1">Empresa Simples de Crédito</p>
+        </div>
+
+        <!-- Formulário Centralizado -->
+        <div class="bg-gray-900/80 backdrop-blur-md p-6 rounded-3xl border border-gray-800/80 shadow-2xl space-y-4 my-auto">
+            <div class="text-center mb-2">
+                <h2 class="text-lg font-bold text-white">Olá! Seja bem-vindo</h2>
+                <p class="text-gray-400 text-xs">Preencha os dados abaixo para acessar seu painel</p>
+            </div>
+
+            <!-- 1. CPF -->
+            <div>
+                <label class="block text-xs text-gray-400 font-medium mb-1 pl-1">CPF</label>
+                <input type="text" placeholder="000.000.000-00" class="w-full bg-gray-900 p-3 rounded-xl border border-gray-700 focus:border-green-500 focus:outline-none text-white tracking-wider">
+            </div>
+
+            <!-- 2. Nome Completo -->
+            <div>
+                <label class="block text-xs text-gray-400 font-medium mb-1 pl-1">Nome Completo</label>
+                <input type="text" placeholder="Digite seu nome" class="w-full bg-gray-900 p-3 rounded-xl border border-gray-700 focus:border-green-500 focus:outline-none text-white">
+            </div>
+
+            <!-- 3. Data de Nascimento -->
+            <div>
+                <label class="block text-xs text-gray-400 font-medium mb-1 pl-1">Data de Nascimento</label>
+                <input type="date" class="w-full bg-gray-900 p-3 rounded-xl border border-gray-700 focus:border-green-500 focus:outline-none text-gray-400">
+            </div>
+
+            <!-- 4. Número de Telefone -->
+            <div>
+                <label class="block text-xs text-gray-400 font-medium mb-1 pl-1">Telefone / WhatsApp</label>
+                <input type="tel" placeholder="(62) 99999-9999" class="w-full bg-gray-900 p-3 rounded-xl border border-gray-700 focus:border-green-500 focus:outline-none text-white">
+            </div>
+
+            <!-- 5. E-mail -->
+            <div>
+                <label class="block text-xs text-gray-400 font-medium mb-1 pl-1">E-mail</label>
+                <input type="email" placeholder="nome@exemplo.com" class="w-full bg-gray-900 p-3 rounded-xl border border-gray-700 focus:border-green-500 focus:outline-none text-white">
+            </div>
+
+            <button type="button" onclick="irParaApp()" class="w-full bg-gradient-to-r from-green-600 to-emerald-500 text-white font-bold py-3.5 rounded-xl transition duration-200 active:scale-95 shadow-lg shadow-green-900/20 text-md mt-2">
+                Acessar Minha Conta
+            </button>
+        </div>
+
+        <!-- Rodapé da entrada -->
+        <p class="text-center text-xs text-gray-500">Romão Cred © 2026</p>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 2. TELA DO APLICATIVO INTERNO (PAINEL GERAL)              -->
+    <!-- ========================================================= -->
+    <div id="app-screen" class="hidden max-w-md mx-auto min-h-screen flex flex-col justify-between bg-gray-950">
+        
+        <!-- Conteúdo Rolável -->
+        <div class="p-5 space-y-5 flex-1 pb-24">
+            
+            <!-- TOPO: Perfil do Cliente com Foto -->
+            <div class="flex items-center justify-between bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-md">
+                <div class="flex items-center gap-3.5">
+                    <!-- Espaço Foto de Perfil Interativa -->
+                    <div class="relative group">
+                        <div id="profile-avatar" class="w-14 h-14 bg-gradient-to-tr from-gray-700 to-gray-600 rounded-full border-2 border-emerald-500 flex items-center justify-center text-xl text-white overflow-hidden shadow-inner">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <!-- Botão invisível para simular upload de foto -->
+                        <label class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 hover:opacity-100 cursor-pointer transition text-[10px]">
+                            <i class="fas fa-camera text-white"></i>
+                            <input type="file" class="hidden" accept="image/*" onchange="trocarFoto(this)">
+                        </label>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-emerald-400 uppercase tracking-widest font-bold">Cliente Diamante</span>
+                        <h2 id="app-user-name" class="text-md font-bold text-white truncate max-w-[180px]">Jedielson Romão</h2>
+                        <p class="text-[11px] text-gray-400 font-mono">CPF: ***.452.108-**</p>
+                    </div>
+                </div>
+                <!-- Sair do App -->
+                <button onclick="sairApp()" class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center text-gray-400 hover:text-red-400 active:bg-gray-750 transition">
+                    <i class="fas fa-power-off text-sm"></i>
+                </button>
+            </div>
+
+            <!-- INFO PESSOAIS: Sanfona com os outros dados fornecidos -->
+            <div class="bg-gray-900 p-3 rounded-xl border border-gray-800/60 text-xs text-gray-400 space-y-1">
+                <div><i class="fas fa-cake-candles mr-1.5 text-emerald-500"></i> Nasc: <span class="text-gray-200">12/05/1995</span></div>
+                <div><i class="fas fa-phone mr-1.5 text-emerald-500"></i> Tel: <span class="text-gray-200">(62) 99999-8888</span></div>
+                <div><i class="fas fa-envelope mr-1.5 text-emerald-500"></i> E-mail: <span class="text-gray-200">cliente@email.com</span></div>
+            </div>
+
+            <!-- TELA DE SALDOS (ESTILO BANCO) -->
+            <div class="grid grid-cols-2 gap-4">
+                <!-- 2. SALDO DE CRÉDITO -->
+                <div class="bg-gradient-to-br from-emerald-900/30 to-emerald-950/40 p-4 rounded-2xl border border-emerald-500/20 shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-2 -bottom-2 text-emerald-500/5 text-5xl"><i class="fas fa-money-bill-wave"></i></div>
+                    <p class="text-[11px] text-emerald-400 font-medium uppercase tracking-wider">Crédito Disponível</p>
+                    <p class="text-2xl font-black text-white mt-1">R$ 4.500,00</p>
+                </div>
+                <!-- 3. SALDO DEVEDOR -->
+                <div class="bg-gradient-to-br from-red-900/20 to-red-950/30 p-4 rounded-2xl border border-red-500/10 shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-2 -bottom-2 text-red-500/5 text-5xl"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <p class="text-[11px] text-red-400 font-medium uppercase tracking-wider">Total Devedor</p>
+                    <p class="text-2xl font-black text-white mt-1">R$ 1.500,00</p>
+                </div>
+            </div>
+
+            <!-- CONTAGEM DE EMPRÉSTIMOS E PARCELAS -->
+            <div class="bg-gray-900 rounded-2xl border border-gray-800 p-4 shadow-md space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1"><i class="fas fa-chart-pie mr-1 text-emerald-500"></i> Resumo de Contratos</h3>
+                
+                <!-- 1. Empréstimos Ativos -->
+                <div class="flex items-center justify-between py-1 border-b border-gray-800 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-folder-open text-blue-400 text-xs"></i>
+                        <span class="text-gray-300">Empréstimos Ativos</span>
+                    </div>
+                    <span class="font-bold text-white bg-blue-950/60 border border-blue-900 px-2 py-0.5 rounded-md text-xs">02 Ativos</span>
+                </div>
+
+                <!-- 4. Parcelas Pagas -->
+                <div class="flex items-center justify-between py-1 border-b border-gray-800 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-circle-check text-emerald-400 text-xs"></i>
+                        <span class="text-gray-300">Parcelas Pagas</span>
+                    </div>
+                    <span class="font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-900 px-2 py-0.5 rounded-md text-xs">08 Pagas</span>
+                </div>
+
+                <!-- 5. Parcelas Faltantes -->
+                <div class="flex items-center justify-between py-1 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-circle-exclamation text-orange-400 text-xs"></i>
+                        <span class="text-gray-300">Parcelas Restantes</span>
+                    </div>
+                    <span class="font-bold text-orange-400 bg-orange-950/60 border border-orange-900 px-2 py-0.5 rounded-md text-xs">04 Faltam</span>
+                </div>
+            </div>
+
+            <!-- ABA DE COBRANÇA E PAGAMENTO FIXO -->
+            <div class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-md space-y-3">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Próxima Parcela</h4>
+                        <p class="text-xs text-gray-400">Vencimento: 22/06/2026</p>
+                    </div>
+                    <span class="text-lg font-black text-white">R$ 150,00</span>
+                </div>
+                
+                <!-- Botão de Pagamento -->
+                <button onclick="abrirModalPix()" class="w-full bg-gradient-to-r from-emerald-600 to-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition active:scale-98 text-sm shadow-md shadow-green-950/30">
+                    <i class="fa-brands fa-pix text-lg"></i> Copiar Código Pix Copia e Cola
+                </button>
+            </div>
+
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO INFERIOR (ESTILO APP DE BANCO) -->
+        <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-gray-900 border-t border-gray-800 py-2.5 px-6 grid grid-cols-3 text-center shadow-xl">
+            <button class="flex flex-col items-center gap-1 text-xs font-semibold text-gray-400 active-tab">
+                <i class="fas fa-house-chimney text-lg"></i>
+                <span>Início</span>
+            </button>
+            <button onclick="abrirModalPix()" class="flex flex-col items-center gap-1 text-xs font-semibold text-gray-400">
+                <i class="fa-brands fa-pix text-lg"></i>
+                <span>Pagar Pix</span>
+            </button>
+            <button onclick="sairApp()" class="flex flex-col items-center gap-1 text-xs font-semibold text-gray-400">
+                <i class="fas fa-arrow-right-from-bracket text-lg"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 3. CAIXA MODAL DO PIX                                     -->
+    <!-- ========================================================= -->
+    <div id="pix-modal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-6 hidden">
+        <div class="bg-gray-900 rounded-3xl p-6 w-full max-w-sm border border-gray-800 text-center shadow-2xl space-y-4">
+            <div class="w-14 h-14 bg-emerald-950/60 border border-emerald-800 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl">
+                <i class="fa-brands fa-pix"></i>
+            </div>
+            
+            <div>
+                <h3 class="text-xl font-bold text-white">Chave Pix Copiada!</h3>
+                <p class="text-xs text-gray-400 mt-1">Utilize o e-mail abaixo no app do seu banco para pagar:</p>
+            </div>
+
+            <!-- Sua Chave Configurada -->
+            <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                <span id="txt-pix" class="text-xs font-mono text-emerald-400 font-bold overflow-x-auto whitespace-nowrap">romaofinance.esc@gmail.com</span>
+                <button onclick="copiarTexto()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition ml-2">Copiar</button>
+            </div>
+            <p id="alert-copiado" class="text-[11px] text-emerald-400 hidden"><i class="fas fa-check mr-1"></i> Texto copiado para a área de transferência!</p>
+
+            <div class="bg-yellow-950/30 border border-yellow-900/40 p-3 rounded-xl text-left">
+                <p class="text-[11px] text-yellow-400 leading-relaxed">
+                    <i class="fas fa-info-circle mr-1"></i> <strong>Aviso Importante:</strong> Após concluir a transferência de suas parcelas, faça um print do comprovante e encaminhe para nosso suporte no WhatsApp.
+                </p>
+            </div>
+
+            <button onclick="fecharModalPix()" class="w-full bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold py-2.5 rounded-xl transition text-sm">
+                Voltar ao Aplicativo
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- 4. SCRIPT DE INTERAÇÃO DO DESIGN                          -->
+    <!-- ========================================================= -->
+    <script>
+        function irParaApp() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function sairApp() {
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function abrirModalPix() {
+            document.getElementById('pix-modal').classList.remove('hidden');
+            document.getElementById('alert-copiado').classList.add('hidden');
+        }
+
+        function fecharModalPix() {
+            document.getElementById('pix-modal').classList.add('hidden');
+        }
+
+        function copiarTexto() {
+            const txt = document.getElementById('txt-pix').innerText;
+            navigator.clipboard.writeText(txt).then(() => {
+                document.getElementById('alert-copiado').classList.remove('hidden');
+            });
+        }
+
+        // Função para simular a mudança de foto de perfil no celular do cliente
+        function trocarFoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-avatar').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
